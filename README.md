@@ -2,7 +2,7 @@
 
 > Production-grade standalone webhook ingestion, cryptographic verification, SHA-256 idempotency, v1/v2 `Decimal` schema-drift repair & quarantine, exponential backoff retry, Dead-Letter Queue (DLQ) replay, and structured JSON observability engine built purely with the Python 3.12 standard library and isolated SQLite WAL storage.
 
-**License Notice:** Open-source license selection is intentionally held pending explicit repository owner confirmation. See [`LICENSE`](LICENSE).
+**License:** Released under the [MIT License](LICENSE) (`Copyright (c) 2026 Yavuz Selim`).
 
 ---
 
