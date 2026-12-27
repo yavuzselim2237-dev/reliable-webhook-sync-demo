@@ -1,0 +1,83 @@
+{
+  "benchmark_version": "1.0.0",
+  "generated_at_utc": "2026-12-27T18:56:37.763529+00:00",
+  "synthetic": true,
+  "environment": {
+    "python_version": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "storage_engine": "sqlite3 (WAL, synchronous=NORMAL)"
+  },
+  "throughput_benchmark_200_events": {
+    "event_count": 200,
+    "synced_count": 200,
+    "v1_auto_repaired_count": 40,
+    "v2_canonical_count": 160,
+    "total_elapsed_seconds": 0.017,
+    "throughput_events_per_sec": 11777.38,
+    "latency_ms": {
+      "min": 0.042,
+      "mean": 0.085,
+      "median": 0.05,
+      "p95": 0.093,
+      "p99": 0.141,
+      "max": 5.579
+    },
+    "duplicate_suppression_50_events": {
+      "event_count": 50,
+      "elapsed_seconds": 0.0009,
+      "throughput_events_per_sec": 55011.55
+    },
+    "sqlite_db_bytes": 36864,
+    "persisted_counts": {
+      "events": 200,
+      "dead_letter_pending": 0,
+      "dead_letter_replayed": 0,
+      "schema_quarantine": 0,
+      "replay_audit": 0,
+      "replay_success": 0,
+      "replay_failed": 0
+    }
+  },
+  "observability_and_dlq_scenario": {
+    "retry_pass_1_t_plus_5s": {
+      "synced": 0,
+      "rescheduled": 10,
+      "dead_lettered": 0
+    },
+    "retry_pass_2_t_plus_15s": {
+      "synced": 0,
+      "rescheduled": 0,
+      "dead_lettered": 10
+    },
+    "pre_recovery_dlq_pending": 10,
+    "post_recovery_replay_batch": {
+      "attempted": 10,
+      "synced": 10,
+      "failed": 0
+    },
+    "final_metrics_snapshot": {
+      "total_ingested_requests": 200,
+      "status_counts": {
+        "SYNCED": 150,
+        "DUPLICATE_SUPPRESSED": 20,
+        "PAYLOAD_CONFLICT": 5,
+        "SCHEMA_QUARANTINED": 8,
+        "AUTH_REJECTED": 7,
+        "RETRY_SCHEDULED": 10
+      },
+      "persisted_events_total": 168,
+      "persisted_events_by_status": {
+        "SCHEMA_QUARANTINED": 8,
+        "SYNCED": 160
+      },
+      "dead_letter_pending": 0,
+      "dead_letter_replayed": 10,
+      "schema_quarantine_total": 8,
+      "replay_audit_total": 10,
+      "replay_success_total": 10,
+      "replay_failed_total": 0,
+      "avg_ingest_latency_ms": 5.147,
+      "p95_ingest_latency_ms": 8.118
+    }
+  }
+}

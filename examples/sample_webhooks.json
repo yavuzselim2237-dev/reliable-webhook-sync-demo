@@ -1,0 +1,88 @@
+{
+  "dataset_id": "reliable-webhook-sync-synthetic-v2",
+  "synthetic": true,
+  "description": "100% synthetic commerce order webhook payloads for local validation, schema repair, quarantine, and DLQ replay testing.",
+  "cases": [
+    {
+      "case_id": "SYNC-V2-01",
+      "description": "Canonical v2.0 order.created webhook with reconciled Decimal line items",
+      "tenant_id": "tenant_northwind_eu",
+      "event_id": "evt_demo_1001",
+      "payload": {
+        "schema_version": "2.0",
+        "event_type": "order.created",
+        "order_id": "ORD-2026-9001",
+        "currency": "EUR",
+        "total_amount": "249.50",
+        "line_items": [
+          {"sku": "SKU-A100", "qty": 2, "unit_price": "100.00"},
+          {"sku": "SKU-B200", "qty": 1, "unit_price": "49.50"}
+        ]
+      }
+    },
+    {
+      "case_id": "REPAIR-V1-02",
+      "description": "Legacy v1.0 payload auto-repaired (order_ref -> order_id, order_total_cents -> total_amount, eur -> EUR)",
+      "tenant_id": "tenant_northwind_eu",
+      "event_id": "evt_demo_1002",
+      "payload": {
+        "schema_version": "1.0",
+        "event_type": "order.created",
+        "order_ref": "ORD-2026-9002",
+        "currency": "eur",
+        "order_total_cents": 15000,
+        "line_items": [
+          {"sku": "SKU-C300", "qty": 3, "unit_price": "50.00"}
+        ]
+      }
+    },
+    {
+      "case_id": "SYNC-V2-03",
+      "description": "Canonical v2.0 order.updated payload in USD",
+      "tenant_id": "tenant_contoso_us",
+      "event_id": "evt_demo_1003",
+      "payload": {
+        "schema_version": "2.0",
+        "event_type": "order.updated",
+        "order_id": "ORD-2026-9003",
+        "currency": "USD",
+        "total_amount": "89.97",
+        "line_items": [
+          {"sku": "SKU-D400", "qty": 3, "unit_price": "29.99"}
+        ]
+      }
+    },
+    {
+      "case_id": "DRIFT-MATH-04",
+      "description": "Breaking arithmetic drift: declared total_amount does not match line_items sum -> quarantined",
+      "tenant_id": "tenant_northwind_eu",
+      "event_id": "evt_demo_1004",
+      "payload": {
+        "schema_version": "2.0",
+        "event_type": "order.created",
+        "order_id": "ORD-2026-9004",
+        "currency": "EUR",
+        "total_amount": "999.00",
+        "line_items": [
+          {"sku": "SKU-E500", "qty": 1, "unit_price": "45.00"}
+        ]
+      }
+    },
+    {
+      "case_id": "DRIFT-CURRENCY-05",
+      "description": "Breaking schema drift: unsupported currency code -> quarantined",
+      "tenant_id": "tenant_northwind_eu",
+      "event_id": "evt_demo_1005",
+      "payload": {
+        "schema_version": "2.0",
+        "event_type": "order.cancelled",
+        "order_id": "ORD-2026-9005",
+        "currency": "JPY",
+        "total_amount": "100.00",
+        "line_items": [
+          {"sku": "SKU-F600", "qty": 1, "unit_price": "100.00"}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Runtime dependencies: NONE (100% Python 3.12 standard library).
+#
+# Optional development dependency ONLY if regenerating PNG architecture diagrams
+# via `python examples/generate_diagrams.py`:
+# Pillow>=10.0.0
